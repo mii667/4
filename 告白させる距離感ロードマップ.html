@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>告白させるまでの「距離感ロードマップ」</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --pink: #e91e8c;
+      --pink-light: #f48fb1;
+      --pink-pale: #fce4ec;
+      --pink-ultra: #fff0f5;
+      --dark: #1a0a0f;
+      --text: #2d2d2d;
+      --gray: #888;
+    }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+      background: #f5eef2;
+      color: var(--text);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(160deg, #1a0a0f 0%, #2a0d1a 60%, #1a0a0f 100%);
+      padding: 52px 24px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 0; right: 0;
+      height: 32px;
+      background: #f5eef2;
+      border-radius: 32px 32px 0 0;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: 20px; left: 50%;
+      transform: translateX(-50%);
+      width: 360px; height: 200px;
+      background: radial-gradient(ellipse, rgba(233,30,140,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid rgba(244,143,177,0.4);
+      color: #f48fb1;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      padding: 5px 18px;
+      border-radius: 20px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f48fb1;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .hero h2 {
+      font-size: 26px;
+      font-weight: 900;
+      color: white;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .hero h2 em {
+      color: #e91e8c;
+      font-style: normal;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      color: #888;
+      line-height: 1.9;
+    }
+
+    /* ===== CONTAINER ===== */
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 16px 60px;
+    }
+
+    /* ===== INTRO ===== */
+    .intro-card {
+      background: white;
+      border-radius: 20px;
+      padding: 24px;
+      margin: 24px 0 28px;
+      box-shadow: 0 2px 16px rgba(233,30,140,0.08);
+    }
+
+    .intro-card p {
+      font-size: 13px;
+      color: #666;
+      line-height: 2;
+    }
+
+    .hl { color: var(--pink); font-weight: 700; }
+
+    /* ===== OVERVIEW MAP ===== */
+    .overview {
+      background: white;
+      border-radius: 20px;
+      padding: 24px 20px;
+      margin-bottom: 28px;
+      box-shadow: 0 2px 16px rgba(233,30,140,0.08);
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--pink);
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .timeline-bar {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .phase-bar {
+      flex: 1;
+      padding: 14px 8px;
+      text-align: center;
+    }
+
+    .phase-bar.p1 { background: linear-gradient(135deg, #fce4ec, #f8bbd0); }
+    .phase-bar.p2 { background: linear-gradient(135deg, #f8bbd0, #f48fb1); }
+    .phase-bar.p3 { background: linear-gradient(135deg, #f48fb1, #e91e8c); }
+
+    .phase-bar-num {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .phase-bar.p1 .phase-bar-num { color: #c2185b; }
+    .phase-bar.p2 .phase-bar-num { color: #ad1457; }
+    .phase-bar.p3 .phase-bar-num { color: white; }
+
+    .phase-bar-name {
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .phase-bar.p1 .phase-bar-name { color: #c2185b; }
+    .phase-bar.p2 .phase-bar-name { color: #880e4f; }
+    .phase-bar.p3 .phase-bar-name { color: white; }
+
+    .phase-bar-period {
+      font-size: 10px;
+      margin-top: 4px;
+    }
+
+    .phase-bar.p1 .phase-bar-period { color: #e91e8c; }
+    .phase-bar.p2 .phase-bar-period { color: #880e4f; }
+    .phase-bar.p3 .phase-bar-period { color: rgba(255,255,255,0.8); }
+
+    .timeline-note {
+      font-size: 11px;
+      color: #bbb;
+      text-align: center;
+    }
+
+    /* ===== PHASE SECTIONS ===== */
+    .phase-section {
+      margin-bottom: 28px;
+    }
+
+    /* フェーズヘッダー */
+    .phase-header {
+      border-radius: 18px 18px 0 0;
+      padding: 20px 22px 18px;
+      position: relative;
+    }
+
+    .phase-header.ph1 { background: linear-gradient(135deg, #fce4ec, #f8bbd0); }
+    .phase-header.ph2 { background: linear-gradient(135deg, #f48fb1, #e91e8c); }
+    .phase-header.ph3 { background: linear-gradient(135deg, #c2185b, #880e4f); }
+
+    .phase-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 3px 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .ph1 .phase-tag { background: rgba(233,30,140,0.15); color: #e91e8c; }
+    .ph2 .phase-tag { background: rgba(255,255,255,0.25); color: white; }
+    .ph3 .phase-tag { background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.9); }
+
+    .phase-title {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+
+    .ph1 .phase-title { color: #c2185b; }
+    .ph2 .phase-title,
+    .ph3 .phase-title { color: white; }
+
+    .phase-period {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .ph1 .phase-period { color: #e91e8c; }
+    .ph2 .phase-period { color: rgba(255,255,255,0.7); }
+    .ph3 .phase-period { color: rgba(255,255,255,0.6); }
+
+    /* フェーズボディ */
+    .phase-body {
+      background: white;
+      border-radius: 0 0 18px 18px;
+      padding: 22px;
+      box-shadow: 0 6px 24px rgba(233,30,140,0.1);
+    }
+
+    /* 距離感ゲージ */
+    .gauge-section {
+      margin-bottom: 22px;
+    }
+
+    .gauge-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--pink);
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .gauge-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .gauge-item {
+      background: #f9f9f9;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .gauge-name {
+      font-size: 11px;
+      color: #888;
+      margin-bottom: 8px;
+    }
+
+    .gauge-bar-bg {
+      height: 8px;
+      background: #eee;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .gauge-bar-fill {
+      height: 100%;
+      border-radius: 10px;
+    }
+
+    .gauge-bar-fill.approach { background: linear-gradient(90deg, #f48fb1, #e91e8c); }
+    .gauge-bar-fill.retreat { background: linear-gradient(90deg, #b0bec5, #90a4ae); }
+
+    .gauge-pct {
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .gauge-item.app .gauge-pct { color: var(--pink); }
+    .gauge-item.ret .gauge-pct { color: #90a4ae; }
+
+    /* ゴール */
+    .goal-box {
+      background: linear-gradient(135deg, var(--pink-pale), var(--pink-ultra));
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 20px;
+      border-left: 4px solid var(--pink);
+    }
+
+    .goal-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--pink);
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+    }
+
+    .goal-text {
+      font-size: 15px;
+      font-weight: 900;
+      color: #1a1a1a;
+      line-height: 1.5;
+    }
+
+    /* DO/DON'T */
+    .do-dont {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .do-box, .dont-box {
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .do-box {
+      background: #f0fff4;
+      border: 1px solid #a5d6a7;
+    }
+
+    .dont-box {
+      background: #fff5f5;
+      border: 1px solid #ffcdd2;
+    }
+
+    .do-title {
+      font-size: 11px;
+      font-weight: 900;
+      color: #2e7d32;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .dont-title {
+      font-size: 11px;
+      font-weight: 900;
+      color: #c62828;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .action-list {
+      list-style: none;
+    }
+
+    .action-list li {
+      font-size: 12px;
+      line-height: 1.7;
+      padding: 4px 0;
+      color: #444;
+      border-bottom: 1px dashed #eee;
+    }
+
+    .action-list li:last-child { border-bottom: none; }
+
+    .do-box .action-list li::before { content: '✓ '; color: #4caf50; font-weight: 700; }
+    .dont-box .action-list li::before { content: '✗ '; color: #e53935; font-weight: 700; }
+
+    /* LINE頻度 */
+    .line-freq {
+      background: #1a0a0f;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .line-icon {
+      width: 44px;
+      height: 44px;
+      background: #06c755;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .line-info {
+      flex: 1;
+    }
+
+    .line-label {
+      font-size: 10px;
+      color: #f48fb1;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .line-freq-text {
+      font-size: 15px;
+      font-weight: 900;
+      color: white;
+      margin-bottom: 3px;
+    }
+
+    .line-tip {
+      font-size: 11px;
+      color: #888;
+      line-height: 1.6;
+    }
+
+    /* 鍵ポイント */
+    .key-point {
+      background: linear-gradient(135deg, #1a0a0f, #2a0d1a);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .key-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #f48fb1;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .key-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: white;
+      line-height: 1.8;
+    }
+
+    .key-text em {
+      color: #f48fb1;
+      font-style: normal;
+    }
+
+    /* ===== よくある失敗 ===== */
+    .mistake-section {
+      background: white;
+      border-radius: 20px;
+      padding: 24px 22px;
+      margin-bottom: 28px;
+      box-shadow: 0 2px 16px rgba(233,30,140,0.08);
+    }
+
+    .mistake-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: #c62828;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mistake-item {
+      background: #fff5f5;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      border-left: 4px solid #e53935;
+    }
+
+    .mistake-item:last-child { margin-bottom: 0; }
+
+    .mistake-q {
+      font-size: 13px;
+      font-weight: 900;
+      color: #c62828;
+      margin-bottom: 8px;
+    }
+
+    .mistake-a {
+      font-size: 12px;
+      color: #555;
+      line-height: 1.8;
+    }
+
+    /* ===== まとめ ===== */
+    .summary-section {
+      background: linear-gradient(135deg, #1a0a0f, #2a0d1a);
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+    }
+
+    .summary-section h3 {
+      font-size: 18px;
+      font-weight: 900;
+      color: white;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .summary-section h3 em {
+      color: #f48fb1;
+      font-style: normal;
+    }
+
+    .summary-section p {
+      font-size: 12px;
+      color: #888;
+      line-height: 2;
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: #444;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    /* ===== ARROW ===== */
+    .phase-arrow {
+      text-align: center;
+      font-size: 28px;
+      color: #f48fb1;
+      margin: -6px 0 10px;
+      line-height: 1;
+    }
+
+    /* MILESTONE */
+    .milestone {
+      background: linear-gradient(90deg, var(--pink-pale), white);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .milestone-icon { font-size: 18px; flex-shrink: 0; }
+    .milestone-text { font-size: 12px; font-weight: 700; color: #c2185b; line-height: 1.5; }
+    .milestone-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--pink);
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-badge">✦ 無料プレゼント ✦</div>
+  <h1>出会いから告白まで 完全ガイド</h1>
+  <h2>告白させるまでの<br><em>「距離感」ロードマップ</em></h2>
+  <p class="hero-sub">「どこまで近づく？どこで引く？」<br>フェーズ別に全部教えます。</p>
+</div>
+
+<div class="page">
+
+  <!-- イントロ -->
+  <div class="intro-card">
+    <p>
+      「好きな人との距離感がわからない」<br>
+      「近づきすぎてる？引きすぎてる？」<br>
+      「どのタイミングで何をすればいいの？」<br><br>
+      この悩み、<span class="hl">「どのフェーズにいるか」を知らないから起きています。</span><br><br>
+      告白させるまでの道のりには、明確な「フェーズ」があります。
+      フェーズに合わせた正しい距離感を取ることで、
+      男性が自然と「告白したい」という気持ちに向かっていきます。
+    </p>
+  </div>
+
+  <!-- 全体マップ -->
+  <div class="overview">
+    <div class="section-title">▼ 全体ロードマップ ▼</div>
+    <div class="timeline-bar">
+      <div class="phase-bar p1">
+        <div class="phase-bar-num">PHASE 1</div>
+        <div class="phase-bar-name">初期</div>
+        <div class="phase-bar-period">出会い〜1ヶ月</div>
+      </div>
+      <div class="phase-bar p2">
+        <div class="phase-bar-num">PHASE 2</div>
+        <div class="phase-bar-name">中期</div>
+        <div class="phase-bar-period">1〜2ヶ月</div>
+      </div>
+      <div class="phase-bar p3">
+        <div class="phase-bar-num">PHASE 3</div>
+        <div class="phase-bar-name">クライマックス</div>
+        <div class="phase-bar-period">2ヶ月〜</div>
+      </div>
+    </div>
+    <p class="timeline-note">※ 期間はあくまで目安。関係の深まり方で変わります。</p>
+  </div>
+
+  <!-- ===== PHASE 1 ===== -->
+  <div class="phase-section">
+    <div class="phase-header ph1">
+      <div class="phase-tag">PHASE 1</div>
+      <div class="phase-title">初期：「気になる存在」になる</div>
+      <div class="phase-period">📅 出会い〜約1ヶ月</div>
+    </div>
+    <div class="phase-body">
+
+      <div class="gauge-section">
+        <div class="gauge-label">📊 この時期の距離感</div>
+        <div class="gauge-wrap">
+          <div class="gauge-item app">
+            <div class="gauge-name">近づく</div>
+            <div class="gauge-bar-bg"><div class="gauge-bar-fill approach" style="width:30%"></div></div>
+            <div class="gauge-pct">30%</div>
+          </div>
+          <div class="gauge-item ret">
+            <div class="gauge-name">引く</div>
+            <div class="gauge-bar-bg"><div class="gauge-bar-fill retreat" style="width:70%"></div></div>
+            <div class="gauge-pct">70%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="goal-box">
+        <div class="goal-label">🎯 このフェーズのゴール</div>
+        <div class="goal-text">「なんか気になる子」として<br>彼の頭に残ることだけを目指す</div>
+      </div>
+
+      <div class="do-dont">
+        <div class="do-box">
+          <div class="do-title">✅ やること</div>
+          <ul class="action-list">
+            <li>彼の話をしっかり聞く</li>
+            <li>自分の意見を持って話す</li>
+            <li>笑顔と余裕を見せる</li>
+            <li>共通点を自然に見つける</li>
+            <li>会話を自分から切り上げる</li>
+            <li>自分の生活を充実させる</li>
+          </ul>
+        </div>
+        <div class="dont-box">
+          <div class="dont-title">❌ やらないこと</div>
+          <ul class="action-list">
+            <li>好意を全開に見せる</li>
+            <li>毎日連絡する</li>
+            <li>自分から誘い続ける</li>
+            <li>彼の予定に合わせすぎる</li>
+            <li>「どう思ってる？」と聞く</li>
+            <li>SNSのいいねを連打する</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="line-freq">
+        <div class="line-icon">💬</div>
+        <div class="line-info">
+          <div class="line-label">LINE頻度の目安</div>
+          <div class="line-freq-text">週2〜3回 / 返信は1〜2時間後</div>
+          <div class="line-tip">即返しは「待っています」のサイン。少し間を置くだけで印象が変わる。</div>
+        </div>
+      </div>
+
+      <div class="milestone-label">📍 初期のマイルストーン</div>
+      <div class="milestone"><div class="milestone-icon">😊</div><div class="milestone-text">「面白い子だな」と思わせる会話ができた</div></div>
+      <div class="milestone"><div class="milestone-icon">📱</div><div class="milestone-text">LINEのやり取りが自然に続くようになった</div></div>
+      <div class="milestone"><div class="milestone-icon">☕</div><div class="milestone-text">2人で会える機会が1回できた</div></div>
+
+      <div class="key-point">
+        <div class="key-label">🔑 初期のカギ</div>
+        <div class="key-text">この時期に頑張りすぎると<em>「積極的すぎる子」</em>になる。<br>「気になるけどよくわからない子」でいることが<em>最強の戦略</em>。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase-arrow">↓</div>
+
+  <!-- ===== PHASE 2 ===== -->
+  <div class="phase-section">
+    <div class="phase-header ph2">
+      <div class="phase-tag">PHASE 2</div>
+      <div class="phase-title">中期：「会いたい」と思わせる</div>
+      <div class="phase-period">📅 1〜2ヶ月</div>
+    </div>
+    <div class="phase-body">
+
+      <div class="gauge-section">
+        <div class="gauge-label">📊 この時期の距離感</div>
+        <div class="gauge-wrap">
+          <div class="gauge-item app">
+            <div class="gauge-name">近づく</div>
+            <div class="gauge-bar-bg"><div class="gauge-bar-fill approach" style="width:50%"></div></div>
+            <div class="gauge-pct">50%</div>
+          </div>
+          <div class="gauge-item ret">
+            <div class="gauge-name">引く</div>
+            <div class="gauge-bar-bg"><div class="gauge-bar-fill retreat" style="width:50%"></div></div>
+            <div class="gauge-pct">50%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="goal-box">
+        <div class="goal-label">🎯 このフェーズのゴール</div>
+        <div class="goal-text">「またこの子と会いたい」という<br>気持ちを彼の中で育てる</div>
+      </div>
+
+      <div class="do-dont">
+        <div class="do-box">
+          <div class="do-title">✅ やること</div>
+          <ul class="action-list">
+            <li>月1〜2回のデートを重ねる</li>
+            <li>デートは自分から切り上げる</li>
+            <li>「また会いたい」で終わらせる</li>
+            <li>近づいたら次は少し引く</li>
+            <li>自分の予定・趣味を話す</li>
+            <li>たまに返信を遅らせる</li>
+          </ul>
+        </div>
+        <div class="dont-box">
+          <div class="dont-title">❌ やらないこと</div>
+          <ul class="action-list">
+            <li>「好き？」と確認する</li>
+            <li>毎週デートを詰め込む</li>
+            <li>彼に全部合わせる</li>
+            <li>彼の返信を毎回すぐ確認</li>
+            <li>関係を急かそうとする</li>
+            <li>依存してることを見せる</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="line-freq">
+        <div class="line-icon">💬</div>
+        <div class="line-info">
+          <div class="line-label">LINE頻度の目安</div>
+          <div class="line-freq-text">週3〜4回 / 彼からの比率を増やす</div>
+          <div class="line-tip">「彼から連絡してくる割合」が増えてきたら中期の成功サイン。</div>
+        </div>
+      </div>
+
+      <div class="milestone-label">📍 中期のマイルストーン</div>
+      <div class="milestone"><div class="milestone-icon">🍽️</div><div class="milestone-text">彼から「今度ご飯行こう」と誘われた</div></div>
+      <div class="milestone"><div class="milestone-icon">📞</div><div class="milestone-text">用もないのに彼から連絡が来るようになった</div></div>
+      <div class="milestone"><div class="milestone-icon">💭</div><div class="milestone-text">「最近どうしてる？」と気にかけてくれる</div></div>
+
+      <div class="key-point">
+        <div class="key-label">🔑 中期のカギ</div>
+        <div class="key-text"><em>「近づいたら引く」</em>のリズムが最重要。<br>近づきっぱなしにすると<em>「追う必要がない子」</em>になる。<br>デートの終わりに「またすぐ会いたい」という雰囲気を出しつつ<br>連絡は少し間を置くのがベスト。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase-arrow">↓</div>
+
+  <!-- ===== PHASE 3 ===== -->
+  <div class="phase-section">
+    <div class="phase-header ph3">
+      <div class="phase-tag">PHASE 3</div>
+      <div class="phase-title">クライマックス：<br>「逃したくない」と思わせる</div>
+      <div class="phase-period">📅 2ヶ月〜（関係が深まってから）</div>
+    </div>
+    <div class="phase-body">
+
+      <div class="gauge-section">
+        <div class="gauge-label">📊 この時期の距離感</div>
+        <div class="gauge-wrap">
+          <div class="gauge-item app">
+            <div class="gauge-name">近づく</div>
+            <div class="gauge-bar-bg"><div class="gauge-bar-fill approach" style="width:40%"></div></div>
+            <div class="gauge-pct">40%</div>
+          </div>
+          <div class="gauge-item ret">
+            <div class="gauge-name">引く</div>
+            <div class="gauge-bar-bg"><div class="gauge-bar-fill retreat" style="width:60%"></div></div>
+            <div class="gauge-pct">60%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="goal-box" style="border-left-color: #c2185b; background: linear-gradient(135deg, #fce4ec, #f8bbd0);">
+        <div class="goal-label" style="color: #c2185b;">🎯 このフェーズのゴール</div>
+        <div class="goal-text">「今動かないと取られる」という<br>焦りを彼の中に生み出す</div>
+      </div>
+
+      <div class="do-dont">
+        <div class="do-box">
+          <div class="do-title">✅ やること</div>
+          <ul class="action-list">
+            <li>少し引いて距離を作る</li>
+            <li>友達との予定を入れる</li>
+            <li>自分の夢・目標を話す</li>
+            <li>楽しそうな近況をSNSに</li>
+            <li>返信をランダムにする</li>
+            <li>次のデートを彼から誘わせる</li>
+          </ul>
+        </div>
+        <div class="dont-box">
+          <div class="dont-title">❌ やらないこと</div>
+          <ul class="action-list">
+            <li>「まだ告白されない」と焦る</li>
+            <li>関係を急かす発言をする</li>
+            <li>毎日会いたがる</li>
+            <li>他の男の話を出し過ぎる</li>
+            <li>「私たちって何？」と聞く</li>
+            <li>ずっと待ち続ける</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="line-freq">
+        <div class="line-icon">💬</div>
+        <div class="line-info">
+          <div class="line-label">LINE頻度の目安</div>
+          <div class="line-freq-text">彼が9割リード / 自分は受け身で</div>
+          <div class="line-tip">このフェーズでは彼から連絡させることが最重要。自分からは最小限に。</div>
+        </div>
+      </div>
+
+      <div class="milestone-label">📍 クライマックスのサイン</div>
+      <div class="milestone"><div class="milestone-icon">😰</div><div class="milestone-text">「最近忙しいの？」と彼から確認が来た</div></div>
+      <div class="milestone"><div class="milestone-icon">🗓️</div><div class="milestone-text">先の予定を彼から埋めようとしてくる</div></div>
+      <div class="milestone"><div class="milestone-icon">💬</div><div class="milestone-text">「俺のこと好き？」など確認してくる</div></div>
+
+      <div class="key-point">
+        <div class="key-label">🔑 クライマックスのカギ</div>
+        <div class="key-text">このフェーズで<em>「少し引く」</em>ことが最大のポイント。<br>ここで近づきすぎると<em>「もう安心」と思われ告白が止まる</em>。<br>「この子、ずっとここにいてくれるとは限らない」<br>という感覚を自然に作ることで、彼が動き出す。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- よくある失敗 -->
+  <div class="mistake-section">
+    <div class="mistake-title">⚠️ フェーズを間違えるとどうなる？</div>
+
+    <div class="mistake-item">
+      <div class="mistake-q">❶ 初期なのに「中期」の行動をする</div>
+      <div class="mistake-a">まだ関係が浅いのに毎日連絡・デートを重ねすぎると「重い」「当たり前の存在」になる。焦って近づくほど逆効果。</div>
+    </div>
+
+    <div class="mistake-item">
+      <div class="mistake-q">❷ 中期なのに「初期」の行動のまま</div>
+      <div class="mistake-a">いつまでも遠慮して引きっぱなしだと「興味ないのかな」と思われる。中期からは少しずつ自分を見せていくことが大事。</div>
+    </div>
+
+    <div class="mistake-item">
+      <div class="mistake-q">❸ クライマックスで「近づきすぎる」</div>
+      <div class="mistake-a">告白が近いタイミングで「好き」を全開にすると、彼の「告白しなきゃ」という焦りが消える。一番大事な時期に引けない人が多い。</div>
+    </div>
+
+    <div class="mistake-item">
+      <div class="mistake-q">❹ フェーズに関係なく「ずっと追う」</div>
+      <div class="mistake-a">どのフェーズでも「自分から追いかける」行動を続けていると、どこまで行っても告白されない。男性が動く余白を常に残しておくことが不可欠。</div>
+    </div>
+  </div>
+
+  <!-- まとめ -->
+  <div class="summary-section">
+    <h3>「距離感」を制する者が<br><em>恋愛を制する</em></h3>
+    <p>
+      告白させるために必要なのは、<br>
+      「好き」という気持ちをぶつけることではなく、<br>
+      <br>
+      <em style="color: #f48fb1;">フェーズに合った距離感で、<br>彼が「動きたくなる環境」を作ること。</em><br>
+      <br>
+      このロードマップを手元に置いて、<br>
+      今自分がどのフェーズにいるかを意識しながら<br>
+      進んでみてください。
+    </p>
+    <p class="footer-copy">© みい モテ育成 ｜ 無断転載禁止</p>
+  </div>
+
+</div>
+</body>
+</html>
